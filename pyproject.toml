@@ -39,7 +39,7 @@ dev = [
     "aresponses==3.2.0",
     "codespell==2.4.3",
     "covdefaults==2.3.0",
-    "coverage[toml]==7.16.2",
+    "coverage[toml]==7.18.1",
     "freezegun==1.5.5",
     "mypy==2.4.0",
     "prek==0.5.5",
