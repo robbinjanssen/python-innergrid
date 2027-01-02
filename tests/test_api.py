@@ -73,7 +73,7 @@ async def test_login_sends_credentials(aresponses: ResponsesMockServer) -> None:
     """Test that the login sends the e-mail address and password."""
     seen = {}
 
-    async def handler(request: aiohttp.web.Request) -> Response:
+    async def handler(request: aiohttp.web.BaseRequest) -> Response:
         seen.update(await request.json())
         return json_response({"token": "t"})
 
@@ -117,7 +117,7 @@ async def test_login_again_on_401(aresponses: ResponsesMockServer) -> None:
     login(aresponses, "new")
     tokens = []
 
-    async def handler(request: aiohttp.web.Request) -> Response:
+    async def handler(request: aiohttp.web.BaseRequest) -> Response:
         tokens.append(request.headers["Authorization"])
         return json_response([])
 
@@ -156,7 +156,7 @@ async def test_unreachable() -> None:
 async def test_timeout(aresponses: ResponsesMockServer) -> None:
     """Test that a slow API is a timeout error."""
 
-    async def slow(_request: aiohttp.web.Request) -> Response:
+    async def slow(_request: aiohttp.web.BaseRequest) -> Response:
         await asyncio.sleep(1)
         return json_response({"token": "t"})
 
@@ -171,7 +171,7 @@ async def test_set_charge_point_session(aresponses: ResponsesMockServer) -> None
     login(aresponses)
     seen = {}
 
-    async def handler(request: aiohttp.web.Request) -> Response:
+    async def handler(request: aiohttp.web.BaseRequest) -> Response:
         seen.update(await request.json())
         return json_response(
             {
@@ -220,7 +220,7 @@ async def test_set_charge_point_session_one_value(
     login(aresponses)
     seen = {}
 
-    async def handler(request: aiohttp.web.Request) -> Response:
+    async def handler(request: aiohttp.web.BaseRequest) -> Response:
         seen.update(await request.json())
         return json_response("unexpected")
 
